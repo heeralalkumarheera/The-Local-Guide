@@ -1,0 +1,292 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Local Guide — Bengaluru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        overflow: hidden;
+      }
+      .header {
+        background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        color: white;
+        padding: 40px 24px;
+        text-align: center;
+      }
+      .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      }
+      .header p {
+        font-size: 1.1em;
+        opacity: 0.95;
+      }
+      .controls {
+        padding: 24px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #eee;
+      }
+      .search-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      input, select, button {
+        padding: 12px 14px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.95em;
+        transition: all 0.3s ease;
+      }
+      input, select {
+        background: white;
+      }
+      input:focus, select:focus {
+        outline: none;
+        border-color: #ff6b35;
+        box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+      }
+      button#btn {
+        background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        color: white;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        grid-column: span 4;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      button#btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255,107,53,0.3);
+      }
+      button#btn:active {
+        transform: translateY(0);
+      }
+      .sections {
+        padding: 24px;
+      }
+      .section-title {
+        font-size: 1.5em;
+        font-weight: 700;
+        margin: 24px 0 16px 0;
+        color: #333;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .section-title::before {
+        content: '';
+        width: 4px;
+        height: 24px;
+        background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        border-radius: 2px;
+      }
+      #results {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .item {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 16px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      }
+      .item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        border-color: #ff6b35;
+      }
+      .item strong {
+        display: block;
+        font-size: 1.2em;
+        color: #ff6b35;
+        margin-bottom: 4px;
+      }
+      .item-meta {
+        font-size: 0.85em;
+        color: #666;
+        margin: 8px 0;
+      }
+      .item-reason {
+        font-size: 0.95em;
+        color: #555;
+        margin: 12px 0;
+        line-height: 1.4;
+      }
+      .rating-display {
+        background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .rating-controls {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        align-items: center;
+      }
+      .rating-controls input {
+        width: 70px;
+        padding: 8px 10px;
+      }
+      .rating-controls button {
+        padding: 8px 16px;
+        background: #ff6b35;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9em;
+        flex: 1;
+        transition: all 0.2s;
+      }
+      .rating-controls button:hover {
+        background: #f7931e;
+        transform: scale(1.02);
+      }
+      #phrases {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 12px;
+      }
+      #phrases li {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 14px;
+        border-radius: 8px;
+        font-size: 0.95em;
+        line-height: 1.5;
+        box-shadow: 0 4px 12px rgba(102,126,234,0.2);
+        transition: all 0.3s;
+      }
+      #phrases li:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(102,126,234,0.3);
+      }
+      @media (max-width: 768px) {
+        .search-row {
+          grid-template-columns: 1fr;
+        }
+        button#btn {
+          grid-column: span 1;
+        }
+        .header h1 {
+          font-size: 1.8em;
+        }
+        #results {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🍲 The Local Guide</h1>
+        <p>Discover authentic Bengaluru street food, neighborhoods & local phrases</p>
+      </div>
+      <div class="controls">
+        <div class="search-row">
+          <input id="neighborhood" placeholder="🏘️ Neighborhood (e.g., VV Puram)" />
+          <input id="time" placeholder="🕐 Hour (24h) e.g. 20 or 08" />
+          <select id="price_pref">
+            <option value="">💰 Any price</option>
+            <option value="low">💰 Low (≤80 INR)</option>
+            <option value="medium">💰💰 Medium (50-200 INR)</option>
+            <option value="high">💰💰💰 High (≥150 INR)</option>
+          </select>
+          <button id="btn">🔍 Find Recommendations</button>
+        </div>
+      </div>
+      <div class="sections">
+        <div class="section-title">🍽️ Recommendations</div>
+        <div id="results"></div>
+
+        <div class="section-title">🗣️ Local Phrases</div>
+        <ul id="phrases"></ul>
+      </div>
+    </div>
+
+    <script>
+      async function loadPhrases(){
+        const r = await fetch('/api/phrases');
+        const data = await r.json();
+        const ul = document.getElementById('phrases');
+        ul.innerHTML = '';
+        data.forEach(p => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${p.phrase}</strong> — ${p.meaning}<br><em>"${p.example}"</em>`;
+          ul.appendChild(li);
+        });
+      }
+
+      document.getElementById('btn').addEventListener('click', async ()=>{
+        const neighborhood = document.getElementById('neighborhood').value;
+        const time = document.getElementById('time').value;
+        const price_pref = document.getElementById('price_pref').value;
+        const params = new URLSearchParams();
+        if (neighborhood) params.set('neighborhood', neighborhood);
+        if (time) params.set('time', time);
+        if (price_pref) params.set('price_pref', price_pref);
+        const r = await fetch('/api/recommend?'+params.toString());
+        const j = await r.json();
+        const out = document.getElementById('results');
+        out.innerHTML = '';
+        if (!j.results || j.results.length===0) {
+          out.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 24px; color: #999;">No recommendations found. Try adjusting your search!</div>';
+          return;
+        }
+        j.results.forEach(obj => {
+          const item = obj.item || obj;
+          const d = document.createElement('div'); 
+          d.className = 'item';
+          const avg = obj.avgRating && obj.avgRating > 0 ? `<div class="rating-display">⭐ ${obj.avgRating.toFixed(1)}/5</div>` : '';
+          d.innerHTML = `<strong>${item.name}</strong>${avg}<div class="item-meta">📍 ${item.neighborhood}</div><div class="item-reason">"${item.reason}"</div><div class="item-meta">🕐 ${item.best_time} | 💵 ${item.price_range}</div>`;
+          // rating controls
+          const rDiv = document.createElement('div');
+          rDiv.className = 'rating-controls';
+          const rInput = document.createElement('input');
+          rInput.type = 'number'; rInput.min = 1; rInput.max = 5; rInput.value = 5;
+          const rBtn = document.createElement('button');
+          rBtn.textContent = '⭐ Rate';
+          rBtn.addEventListener('click', async ()=>{
+            const rating = Number(rInput.value);
+            const res = await fetch('/api/rate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:item.name,rating})});
+            const data = await res.json();
+            alert(`Thanks! New avg: ${data.avg.toFixed(2)}/5 (${data.count} ratings)`);
+            document.getElementById('btn').click();
+          });
+          rDiv.appendChild(rInput);
+          rDiv.appendChild(rBtn);
+          d.appendChild(rDiv);
+          out.appendChild(d);
+        });
+      });
+
+      loadPhrases();
+    </script>
+  </body>
+</html>

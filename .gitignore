@@ -1,0 +1,4 @@
+node_modules/
+.env
+.DS_Store
+# Do NOT ignore .kiro — it must be included in repo for Kiro context

@@ -1,0 +1,13 @@
+{
+  "name": "the-local-guide",
+  "version": "0.1.0",
+  "description": "Minimal Bengaluru street-food recommender using product.md context",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "js-yaml": "^4.1.0"
+  }
+}
